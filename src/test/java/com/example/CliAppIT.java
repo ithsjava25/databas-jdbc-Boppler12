@@ -250,7 +250,6 @@ public class CliAppIT {
         System.setIn(bais);
 
         try {
-            // Try to find main(String[]) first, fallback to main()
             Class<?> mainClass = Class.forName("com.example.Main");
             Method method = null;
             try {
@@ -264,7 +263,7 @@ public class CliAppIT {
             }
             method.setAccessible(true);
 
-            // Invoke with a timeout guard (in case the app blocks)
+
             final Method finalMethod = method;
             Thread t = new Thread(() -> {
                 try {
